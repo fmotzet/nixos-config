@@ -12,9 +12,13 @@
       url = "github:noctalia-dev/noctalia-shell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    stock3env = {
+      url = "git+ssh://git@gitlab.boerse-go.de:2022/dev/stock3env?ref=nix-integration";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, nixpkgs-unstable, home-manager, noctalia, ... }: 
+  outputs = { nixpkgs, nixpkgs-unstable, home-manager, noctalia, stock3env, ... }:
     let
       pkgs-unstable = import nixpkgs-unstable {
         system = "x86_64-linux";
@@ -44,7 +48,7 @@
     };
     nixosConfigurations.nixos-TP-t14g6 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit pkgs-unstable noctalia; };
+      specialArgs = { inherit pkgs-unstable noctalia stock3env; };
       modules = [
         ./hosts/nixos-TP-t14g6/configuration.nix
         home-manager.nixosModules.home-manager

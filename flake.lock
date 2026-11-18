@@ -98,7 +98,29 @@
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
-        "noctalia": "noctalia"
+        "noctalia": "noctalia",
+        "stock3env": "stock3env"
+      }
+    },
+    "stock3env": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795016802,
+        "narHash": "sha256-SYA/d+ILCGYizPoAXlArxdcvSMc0o3hAN1e5v9wWLKE=",
+        "ref": "nix-integration",
+        "rev": "48191a11570226057551ec467ffe69ac91b2cc8b",
+        "revCount": 5,
+        "type": "git",
+        "url": "ssh://git@gitlab.boerse-go.de:2022/dev/stock3env"
+      },
+      "original": {
+        "ref": "nix-integration",
+        "type": "git",
+        "url": "ssh://git@gitlab.boerse-go.de:2022/dev/stock3env"
       }
     },
     "systems": {

@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ lib, pkgs, stock3env, ... }:
 let
   inherit (lib.generators) mkLuaInline;
 in
@@ -9,7 +9,11 @@ in
 
   home-manager.users.felix = {
     # Node >= 20.19 for Claude Code plugin hooks 
-    home.packages = [ pkgs.nodejs_22 ];
+    home.packages = [
+      pkgs.nodejs_22
+      # Vault secrets as env vars (stock3); branch nix-integration until merged
+      stock3env.packages.${pkgs.stdenv.hostPlatform.system}.default
+    ];
 
     programs.bash.shellAliases = {
       tlstatus = "TIME_LOGGER_DIR=/home/felix/time_logger/ /home/felix/time_logger/target/release/time_logger status -m";
