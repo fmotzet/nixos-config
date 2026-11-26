@@ -22,6 +22,7 @@ in
       fixdns = "sudo bash -c 'echo -e \"nameserver 10.20.36.1\\n$(cat /etc/resolv.conf)\" > /etc/resolv.conf'";
     };
 
+
     programs.bash.initExtra = ''
       print-file() {
         local conf="''${XDG_CONFIG_HOME:-$HOME/.config}/print-file.conf"
@@ -120,6 +121,25 @@ in
         return $rc
       }
     '';
+
+    programs.neovim = {
+      enable = true;
+      plugins = with pkgs.vimPlugins; [
+        vim-plug
+        vim-fugitive
+        vim-rhubarb
+        vim-sensible
+        vim-surround
+        vim-repeat
+        vim-abolish
+        vim-eunuch
+        vim-abolish
+        vim-commentary
+        vim-gitgutter
+        vim-multiple-cursors
+        vim-visual-multi
+      ];
+    };
 
     wayland.windowManager.hyprland.settings = {
       monitor = [
