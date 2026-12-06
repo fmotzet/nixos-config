@@ -199,7 +199,6 @@ in
                 hl.exec_cmd("waybar")
                 hl.exec_cmd("swaync")
                 hl.exec_cmd("xrdb -load ~/.Xresources")
-                -- hl.exec_cmd("noctalia-shell")
                 hl.exec_cmd("awww-daemon")
                 hl.exec_cmd("sleep 1 && hyprctl reload")
               end'')
@@ -215,7 +214,6 @@ in
       layer_rule = [
         { match = { namespace = "rofi"; }; blur = true; ignore_alpha = 0; }
         { match = { namespace = "waybar"; }; blur = true; blur_popups = true; ignore_alpha = 0.2; }
-        # { match = { namespace = "noctalia-shell"; }; blur = true; blur_popups = true; ignore_alpha = 0; }
         { match = { namespace = "swaync-control-center"; }; blur = true; ignore_alpha = 0; }
         { match = { namespace = "swaync-notification-window"; }; blur = true; ignore_alpha = 0; }
       ];

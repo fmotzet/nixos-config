@@ -8,17 +8,13 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    noctalia = {
-      url = "github:noctalia-dev/noctalia-shell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     stock3env = {
       url = "git+ssh://git@gitlab.boerse-go.de:2022/dev/stock3env?ref=nix-integration";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = { nixpkgs, nixpkgs-unstable, home-manager, noctalia, stock3env, ... }:
+  outputs = { nixpkgs, nixpkgs-unstable, home-manager, stock3env, ... }:
     let
       pkgs-unstable = import nixpkgs-unstable {
         system = "x86_64-linux";
@@ -37,33 +33,33 @@
     };
     nixosConfigurations.nixos-fw13 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit pkgs-unstable noctalia; };
+      specialArgs = { inherit pkgs-unstable; };
       modules = [
         ./hosts/nixos-fw13/configuration.nix
         home-manager.nixosModules.home-manager
         {
-          home-manager.extraSpecialArgs = { inherit pkgs-unstable noctalia; };
+          home-manager.extraSpecialArgs = { inherit pkgs-unstable; };
         }
       ];
     };
     nixosConfigurations.nixos-TP-t14g6 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit pkgs-unstable noctalia stock3env; };
+      specialArgs = { inherit pkgs-unstable stock3env; };
       modules = [
         ./hosts/nixos-TP-t14g6/configuration.nix
         home-manager.nixosModules.home-manager
         {
-          home-manager.extraSpecialArgs = { inherit pkgs-unstable noctalia; };
+          home-manager.extraSpecialArgs = { inherit pkgs-unstable; };
         }
       ];
     };
     nixosConfigurations.tower01 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit pkgs-unstable noctalia; };
+      specialArgs = { inherit pkgs-unstable; };
       modules = [
         ./hosts/tower01/configuration.nix
         home-manager.nixosModules.home-manager
-        { home-manager.extraSpecialArgs = { inherit pkgs-unstable noctalia; }; }
+        { home-manager.extraSpecialArgs = { inherit pkgs-unstable; }; }
       ];
     };
 
@@ -100,12 +96,12 @@
     # HTPC
     nixosConfigurations.mhtpc01 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit pkgs-unstable noctalia; };
+      specialArgs = { inherit pkgs-unstable; };
       modules = [
         ./hosts/mhtpc01/configuration.nix
         home-manager.nixosModules.home-manager
         {
-          home-manager.extraSpecialArgs = { inherit pkgs-unstable noctalia; };
+          home-manager.extraSpecialArgs = { inherit pkgs-unstable; };
         }
       ];
     };
