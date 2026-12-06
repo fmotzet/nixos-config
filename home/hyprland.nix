@@ -215,7 +215,7 @@ in
       layer_rule = [
         { match = { namespace = "rofi"; }; blur = true; ignore_alpha = 0; }
         { match = { namespace = "waybar"; }; blur = true; blur_popups = true; ignore_alpha = 0.2; }
-        { match = { namespace = "noctalia-shell"; }; blur = true; blur_popups = true; ignore_alpha = 0; }
+        # { match = { namespace = "noctalia-shell"; }; blur = true; blur_popups = true; ignore_alpha = 0; }
         { match = { namespace = "swaync-control-center"; }; blur = true; ignore_alpha = 0; }
         { match = { namespace = "swaync-notification-window"; }; blur = true; ignore_alpha = 0; }
       ];
