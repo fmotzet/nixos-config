@@ -43,9 +43,6 @@
   };
 
   # Nextcloud
-  # Before first activation, create the admin password file:
-  #   echo -n "your-password" > /etc/nextcloud-admin-pass
-  #   chmod 400 /etc/nextcloud-admin-pass
   services.nextcloud = {
     enable = true;
     package = pkgs.nextcloud33;
@@ -56,7 +53,6 @@
     database.createLocally = true;
     config = {
       dbtype = "pgsql";
-      adminpassFile = "/etc/nextcloud-admin-pass";
     };
     settings = {
       overwriteprotocol = "http";
