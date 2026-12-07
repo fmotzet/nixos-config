@@ -4,7 +4,7 @@ let
 in {
   programs.rofi = {
     enable = true;
-    extraConfig = {
+    settings = {
       show-icons = true;
       display-drun = "";
       display-window = "";
