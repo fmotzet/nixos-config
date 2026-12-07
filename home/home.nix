@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 {
   # If we have legacy, non generated files, rename them to bak instead of failing
   home-manager.backupFileExtension = "bak";
@@ -14,6 +14,20 @@
     nixpkgs.config.allowUnfree = true;
 
     xdg.portal.config.common.default = "*";
+    # use yazi in kitty for file open/save dialogs
+    xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-termfilechooser ];
+    xdg.portal.config.hyprland = {
+      default = [ "hyprland" "gtk" ];
+      "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
+    };
+    xdg.configFile."xdg-desktop-portal-termfilechooser/config".text = ''
+      [filechooser]
+      cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
+      default_dir=$HOME
+      env=TERMCMD=kitty --title filechooser
+      open_mode=suggested
+      save_mode=last
+    '';
 
     imports = [
       ./larpaper.nix
