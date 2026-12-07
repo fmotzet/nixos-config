@@ -93,6 +93,13 @@
       ];
     };
 
+    nixosConfigurations.idm01 = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      modules = [
+        ./hosts/vms/idm01/configuration.nix
+      ];
+    };
+
     # HTPC
     nixosConfigurations.mhtpc01 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
