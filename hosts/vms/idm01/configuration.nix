@@ -45,6 +45,8 @@ in
       bindaddress = "0.0.0.0:8443";
       tls_chain = "${secrets}/chain.pem";
       tls_key = "${secrets}/key.pem";
+      # trust X-Forwarded-For only from the VPS nginx (wg0), so logs show real client IPs
+      http_client_address_info.x-forward-for = [ "10.0.0.1" ];
       online_backup = {
         path = "/var/lib/kanidm/backups";
         schedule = "00 03 * * *";
