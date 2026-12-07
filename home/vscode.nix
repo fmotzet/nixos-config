@@ -13,7 +13,7 @@
         "git.autofetch" = true;
         "workbench.colorTheme" = "Dark Modern";
 
-        "extensions.autoUpdate" = false;
+        "extensions.autoUpdate" = "off";
         "telemetry.telemetryLevel" = "off";
         "update.showReleaseNotes" = false;
         "workbench.enableExperiments" = false;
