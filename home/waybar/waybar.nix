@@ -145,11 +145,11 @@ in
         };
         memory = {
           interval = 1;
-          format = "{used} GiB ";
+          format = "{used:.2f} GiB ";
           min-length = 11;
           max-length = 15;
           on-click = "kitty btop";
-          tooltip-format = "using {percentage}% of {total}GiB memory\nusing {swapPercentage}% of {swapTotal}GiB swap";
+          tooltip-format = "using {percentage}% of {total:.2f}GiB memory\nusing {swapPercentage}% of {swapTotal:.2f}GiB swap";
         };
         network = {
           interval = 30;
