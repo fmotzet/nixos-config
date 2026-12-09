@@ -68,6 +68,7 @@ in
         "motzfix.list"
         "motzfix.pot"
         "motzfix.audit"
+        "motzfix.jellyfin"
       ] (_: { overwriteMembers = false; });
 
       # One OIDC client per app. The redirect URL must match APP_URL/api/auth/callback exactly.
@@ -87,6 +88,18 @@ in
           motzlist = app "motzlist" "list.motzfix.com" "motzfix.list";
           motzpot = app "motzpot" "pot.motzfix.com" "motzfix.pot";
           motzaudit = app "motzaudit" "audit.motzfix.com" "motzfix.audit";
+
+          # TV/phone apps keep Jellyfin's own passwords or Quick Connect.
+          jellyfin = {
+            displayName = "Jellyfin";
+            originUrl = [
+              "https://motzfix.com/sso/OID/redirect/kanidm"
+              "https://motzfix.com/sso/OID/r/kanidm"
+            ];
+            originLanding = "https://motzfix.com/sso/OID/start/kanidm";
+            preferShortUsername = true;
+            scopeMaps."motzfix.jellyfin" = [ "openid" "profile" "email" "groups" ];
+          };
 
           # Local development of any of the apps: public client localhost redirects.
           motzdev = {
