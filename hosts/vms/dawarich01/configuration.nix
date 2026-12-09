@@ -1,6 +1,15 @@
 { config, lib, pkgs, ... }:
 
 let
+  # Pinned on purpose: oci-containers only pulls missing images, so "latest" froze at whatever was pulled first
+  dawarichImage = "freikin/dawarich:1.24.0";
+
+  # The app runs from /var/app. Don't mount over /var/app/public: it holds the image's compiled assets.
+  dawarichVolumes = [
+    "/mnt/dawarich-data/storage:/var/app/storage"
+    "/mnt/dawarich-data/watched:/var/app/tmp/imports/watched"
+  ];
+
   # Login via motzlogin (Kanidm)
   oidcEnv = {
     OIDC_ISSUER = "https://login.motzfix.com/oauth2/openid/dawarich";
@@ -110,13 +119,9 @@ in
     backend = "docker";
     containers = {
       dawarich_app = {
-        image = "freikin/dawarich:latest";
+        image = dawarichImage;
         ports = [ "3000:3000" ];
-        volumes = [
-          "/mnt/dawarich-data/storage:/rails/storage"
-          "/mnt/dawarich-data/public:/rails/public"
-          "/mnt/dawarich-data/watched:/rails/watched"
-        ];
+        volumes = dawarichVolumes;
         environmentFiles = [ "/mnt/dawarich-data/dawarich.env" ];
         environment = {
           RAILS_ENV = "production";
@@ -145,12 +150,8 @@ in
       };
 
       dawarich_sidekiq = {
-        image = "freikin/dawarich:latest";
-        volumes = [
-          "/mnt/dawarich-data/storage:/rails/storage"
-          "/mnt/dawarich-data/public:/rails/public"
-          "/mnt/dawarich-data/watched:/rails/watched"
-        ];
+        image = dawarichImage;
+        volumes = dawarichVolumes;
         environmentFiles = [ "/mnt/dawarich-data/dawarich.env" ];
         environment = {
           RAILS_ENV = "production";
