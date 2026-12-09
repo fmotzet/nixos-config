@@ -70,6 +70,7 @@ in
         "motzfix.audit"
         "motzfix.jellyfin"
         "motzfix.dawarich"
+        "motzfix.git"
       ] (_: { overwriteMembers = false; });
 
       # One OIDC client per app. The redirect URL must match APP_URL/api/auth/callback exactly.
@@ -109,6 +110,15 @@ in
             originLanding = "https://dawarich.motzfix.com";
             preferShortUsername = true;
             scopeMaps."motzfix.dawarich" = [ "openid" "profile" "email" ];
+          };
+
+          forgejo = {
+            displayName = "Forgejo";
+            originUrl = "https://git.motzfix.com/user/oauth2/kanidm/callback";
+            originLanding = "https://git.motzfix.com/user/oauth2/kanidm";
+            preferShortUsername = true;
+            allowInsecureClientDisablePkce = true;
+            scopeMaps."motzfix.git" = [ "openid" "profile" "email" "groups" ];
           };
 
           # Local development of any of the apps: public client localhost redirects.
