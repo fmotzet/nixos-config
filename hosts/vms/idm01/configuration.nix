@@ -69,6 +69,7 @@ in
         "motzfix.pot"
         "motzfix.audit"
         "motzfix.jellyfin"
+        "motzfix.dawarich"
       ] (_: { overwriteMembers = false; });
 
       # One OIDC client per app. The redirect URL must match APP_URL/api/auth/callback exactly.
@@ -99,6 +100,15 @@ in
             originLanding = "https://motzfix.com/sso/OID/start/kanidm";
             preferShortUsername = true;
             scopeMaps."motzfix.jellyfin" = [ "openid" "profile" "email" "groups" ];
+          };
+
+          # Dawarich matches accounts by email: each person's Kanidm mail must equal their Dawarich email.
+          dawarich = {
+            displayName = "Dawarich";
+            originUrl = "https://dawarich.motzfix.com/users/auth/openid_connect/callback";
+            originLanding = "https://dawarich.motzfix.com";
+            preferShortUsername = true;
+            scopeMaps."motzfix.dawarich" = [ "openid" "profile" "email" ];
           };
 
           # Local development of any of the apps: public client localhost redirects.
