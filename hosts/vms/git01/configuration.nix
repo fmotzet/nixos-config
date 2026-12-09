@@ -93,6 +93,11 @@ in
       # GitHub-Actions-compatible CI. Runner is registered below gitea runner.
       actions.ENABLED = true;
       service.DISABLE_REGISTRATION = true;
+      oauth2_client = {
+        ENABLE_AUTO_REGISTRATION = false;
+        ACCOUNT_LINKING = "login";
+        USERNAME = "preferred_username";
+      };
       # Let Actions reach github.com / codeberg.org for deploy/mirror jobs.
       migrations.ALLOWED_DOMAINS = "*";
     };
