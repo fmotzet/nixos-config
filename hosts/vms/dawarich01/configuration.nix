@@ -1,5 +1,18 @@
 { config, lib, pkgs, ... }:
 
+let
+  # Login via motzlogin (Kanidm)
+  oidcEnv = {
+    OIDC_ISSUER = "https://login.motzfix.com/oauth2/openid/dawarich";
+    OIDC_CLIENT_ID = "dawarich";
+    OIDC_REDIRECT_URI = "https://dawarich.motzfix.com/users/auth/openid_connect/callback";
+    OIDC_PROVIDER_NAME = "motzlogin";
+    OIDC_PKCE_ENABLED = "true"; # Kanidm requires PKCE
+    OIDC_AUTO_REGISTER = "true"; # Kanidm's motzfix.dawarich group decides who gets in
+    ALLOW_EMAIL_PASSWORD_REGISTRATION = "false";
+    ALLOW_EMAIL_PASSWORD_LOGIN = "true";
+  };
+in
 {
   imports = [
     ./hardware-configuration.nix
@@ -117,7 +130,7 @@
           RAILS_LOG_TO_STDOUT = "true";
           SELF_HOSTED = "true";
           STORE_GEODATA = "true";
-        };
+        } // oidcEnv;
         extraOptions = [
           "--add-host=host.docker.internal:host-gateway"
           "--memory=4g"
@@ -152,7 +165,7 @@
           SELF_HOSTED = "true";
           STORE_GEODATA = "true";
           BACKGROUND_PROCESSING_CONCURRENCY = "10";
-        };
+        } // oidcEnv;
         extraOptions = [
           "--add-host=host.docker.internal:host-gateway"
         ];
