@@ -61,6 +61,49 @@ in
       adminPasswordFile = "${secrets}/admin_pw";
       idmAdminPasswordFile = "${secrets}/idm_admin_pw";
       extraJsonFile = "${secrets}/provision.json"; # persons + memberships, merged at runtime
+
+      groups = lib.genAttrs [
+        "motzfix.admins" 
+        "motzfix.workout"
+        "motzfix.list"
+        "motzfix.pot"
+        "motzfix.audit"
+      ] (_: { overwriteMembers = false; });
+
+      # One OIDC client per app. The redirect URL must match APP_URL/api/auth/callback exactly.
+      systems.oauth2 =
+        let
+          app = name: host: group: {
+            displayName = name;
+            originUrl = "https://${host}/api/auth/callback";
+            originLanding = "https://${host}";
+            preferShortUsername = true; # preferred_username = "alice", not the SPN
+            # Only members of the group get a token at all; the apps read roles from the groups claim.
+            scopeMaps.${group} = [ "openid" "profile" "email" "groups" ];
+          };
+        in
+        {
+          motzworkout = app "motzworkout" "workout.motzfix.com" "motzfix.workout";
+          motzlist = app "motzlist" "list.motzfix.com" "motzfix.list";
+          motzpot = app "motzpot" "pot.motzfix.com" "motzfix.pot";
+          motzaudit = app "motzaudit" "audit.motzfix.com" "motzfix.audit";
+
+          # Local development of any of the apps: public client localhost redirects.
+          motzdev = {
+            displayName = "motz* local dev";
+            public = true;
+            enableLocalhostRedirects = true;
+            originUrl = [
+              "http://localhost:3000/api/auth/callback"
+              "http://localhost:3001/api/auth/callback"
+              "http://localhost:3008/api/auth/callback"
+              "http://localhost:24690/api/auth/callback"
+            ];
+            originLanding = "http://localhost:3000";
+            preferShortUsername = true;
+            scopeMaps."motzfix.admins" = [ "openid" "profile" "email" "groups" ];
+          };
+        };
     };
   };
 
