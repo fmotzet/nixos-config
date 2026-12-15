@@ -128,6 +128,16 @@
   # Enable bluetooth.
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
+  # bluez 5.87 drops the cached A2DP endpoints, Fixed upstream in 5.88.
+  hardware.bluetooth.package = pkgs.bluez.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [
+      (pkgs.fetchpatch2 {
+        name = "bluez-a2dp-fix-remote-sep-cache.patch";
+        url = "https://github.com/bluez/bluez/commit/b7d71e5067856b0daf2f1f73b3fc95483236610e.patch";
+        hash = "sha256-tUWZEQ/AY1X6C5iqC8MEk/ZnryRU/1F+48JXRRS7VDk=";
+      })
+    ];
+  });
   services.blueman.enable = true; #enables the bluetooth applet
 
 
