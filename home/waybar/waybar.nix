@@ -224,7 +224,7 @@ in
           min = 0;
           max = 100;
           orientation = "horizontal";
-          target = "input";
+          target = "source";
         };
         "group/audio-output-and-slider" = {
           orientation = "horizontal";
