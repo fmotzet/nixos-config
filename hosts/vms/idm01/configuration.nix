@@ -79,6 +79,7 @@ in
         let
           app = name: host: group: {
             displayName = name;
+            imageFile = ./logos/${name}.svg; # app tile on the Kanidm apps page
             originUrl = "https://${host}/api/auth/callback";
             originLanding = "https://${host}";
             preferShortUsername = true; # preferred_username = "alice", not the SPN
@@ -96,6 +97,7 @@ in
           # TV/phone apps keep Jellyfin's own passwords or Quick Connect.
           jellyfin = {
             displayName = "Jellyfin";
+            imageFile = ./logos/jellyfin.svg;
             originUrl = [
               "https://motzfix.com/sso/OID/redirect/kanidm"
               "https://motzfix.com/sso/OID/r/kanidm"
@@ -108,6 +110,7 @@ in
           # Dawarich matches accounts by email: each person's Kanidm mail must equal their Dawarich email.
           dawarich = {
             displayName = "Dawarich";
+            imageFile = ./logos/dawarich.svg;
             originUrl = "https://dawarich.motzfix.com/users/auth/openid_connect/callback";
             originLanding = "https://dawarich.motzfix.com";
             preferShortUsername = true;
@@ -116,6 +119,7 @@ in
 
           forgejo = {
             displayName = "Forgejo";
+            imageFile = ./logos/forgejo.svg;
             originUrl = "https://git.motzfix.com/user/oauth2/kanidm/callback";
             originLanding = "https://git.motzfix.com/user/oauth2/kanidm";
             preferShortUsername = true;
