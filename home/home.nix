@@ -32,6 +32,7 @@
     imports = [
       ./larpaper.nix
       ./rofi.nix
+      ./hyprshell.nix
       ./swayidle.nix
       ./swaync.nix
       ./hyprlock.nix
