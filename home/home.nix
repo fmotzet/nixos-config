@@ -147,6 +147,18 @@
       # so we need to force the nativeMessagingHosts to be empty to avoid conflicts. See https://github.com/nix-community/home-manager/pull/6515 
       nativeMessagingHosts = lib.mkForce [ ];
     };
+    #default xdg mimeApps
+    xdg.mimeApps = {
+      enable = true;
+      defaultApplications = {
+        "x-scheme-handler/http" = [ "brave-browser.desktop" ];
+        "x-scheme-handler/https" = [ "brave-browser.desktop" ];
+        "text/html" = [ "brave-browser.desktop" ];
+        "x-scheme-handler/mailto" = [ "brave-browser.desktop" ];
+        "x-scheme-handler/claude-cli" = [ "claude-code-url-handler.desktop" ];
+        "x-scheme-handler/web+msteams" = [ "teams-for-linux.desktop" ];
+      };
+    };
     services.awww = {
       enable = true;
     };
