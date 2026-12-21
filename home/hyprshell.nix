@@ -33,6 +33,34 @@
         };
       };
     };
+
+    style = ''
+      :root {
+        --border-color: rgba(255, 255, 255, 0.3);
+        --border-color-active: rgba(255, 255, 255, 0.9);
+        --bg-color: rgba(255, 255, 255, 0.12);
+        --bg-color-hover: rgba(255, 255, 255, 0.25);
+        --bg-window-color: rgba(255, 255, 255, 0.12);
+        --text-color: rgba(255, 255, 255, 1.0);
+        --border-radius: 20px;
+        --border-size: 2px;
+        --border-style: solid;
+        --window-padding: 0;
+      }
+
+      .launcher-input {
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      .launcher-item {
+        border-radius: 12px;
+      }
+
+      .launcher-item:hover {
+        background: rgba(255, 255, 255, 0.35);
+      }
+    '';
   };
 
   wayland.windowManager.hyprland.settings.layer_rule = map
