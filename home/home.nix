@@ -46,6 +46,7 @@
       ./keepassxc.nix
       ./direnv.nix
       ./vscode.nix
+      ./brave.nix
       ./yazi.nix
       ./momentumd.nix
     ] ++ (if builtins.pathExists ./git-personal.nix then [ ./git-personal.nix ] else []);
@@ -135,17 +136,6 @@
     # spotify media player
     programs.spotify-player = {
       enable = true;
-    };
-    # brave browser with dark mode
-    programs.brave = {
-      enable = true;
-      commandLineArgs = [
-        "--force-dark-mode"
-        "--enable-features=WebUIDarkMode"
-      ];
-      # some programs want to register themselfes to navive MessagingHost (like KeepassXC) however HM wants to manage the nativeMessagingHosts itself
-      # so we need to force the nativeMessagingHosts to be empty to avoid conflicts. See https://github.com/nix-community/home-manager/pull/6515 
-      nativeMessagingHosts = lib.mkForce [ ];
     };
     #default xdg mimeApps
     xdg.mimeApps = {
