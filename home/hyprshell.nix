@@ -37,31 +37,60 @@ in
       };
     };
 
+    #  glass on black
     style = ''
       :root {
-        --border-color: rgba(255, 255, 255, 0.3);
-        --border-color-active: rgba(255, 255, 255, 0.9);
-        --bg-color: rgba(255, 255, 255, 0.12);
-        --bg-color-hover: rgba(255, 255, 255, 0.25);
-        --bg-window-color: rgba(255, 255, 255, 0.12);
-        --text-color: rgba(255, 255, 255, 1.0);
-        --border-radius: 20px;
-        --border-size: 2px;
+        --border-color: rgba(255, 255, 255, 0.10);        /* hairline */
+        --border-color-active: rgba(255, 255, 255, 0.55); /* focus, readable at a glance */
+        --bg-color: rgba(28, 28, 28, 0.42);               /* glass */
+        --bg-color-hover: rgba(36, 36, 36, 0.65);         /* glass-hover */
+        --bg-window-color: rgba(24, 24, 24, 0.78);        /* glass-strong */
+        --popover-bg-color: rgba(24, 24, 24, 0.78);
+        --text-color: #ededed;
+        --border-radius: 12px;
+        --border-size: 1px;
         --border-style: solid;
         --window-padding: 0;
       }
 
+      .window, tooltip {
+        font-family: "GeistMono Nerd Font Propo", "GeistMono Nerd Font", monospace;
+      }
+
+      tooltip {
+        border-width: 1px;
+      }
+
+      /* Search pill */
       .launcher-input {
-        border-radius: 15px;
-        background: rgba(255, 255, 255, 0.22);
+        border-radius: 9999px;
+        background: rgba(28, 28, 28, 0.42);
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        padding: 6px 16px;
+        font-size: 1.25rem;
       }
 
-      .launcher-item {
-        border-radius: 12px;
+      .launcher-item-inner {
+        font-size: 1.25rem;
       }
 
-      .launcher-item:hover {
-        background: rgba(255, 255, 255, 0.35);
+      /* Metadata and keyboard hints: mono, faint */
+      .launcher-item-details,
+      .launcher-key,
+      .launcher-plugin-key {
+        font-family: "GeistMono Nerd Font Propo", monospace;
+        color: #6b6b6b;
+      }
+
+      .workspace {
+        font-weight: 600;
+        color: #a1a1a1;
+      }
+
+      /* No green glow: colour is for status only */
+      .workspace.special {
+        box-shadow: none;
+        border-style: dashed;
       }
     '';
   };
