@@ -11,28 +11,30 @@ in {
       drun-display-format = "{name}";
       disable-history = false;
       click-to-exit = true;
+      font = "GeistMono Nerd Font Propo 12";
     };
     theme = {
       "*" = {
-        bg-glass = mkLiteral "rgba(255, 255, 255, 0.12)";
-        bg-glass-light = mkLiteral "rgba(255, 255, 255, 0.22)";
-        bg-glass-selected = mkLiteral "rgba(255, 255, 255, 0.35)";
-        bg-glass-hover = mkLiteral "rgba(255, 255, 255, 0.25)";
-        fg-primary = mkLiteral "rgba(255, 255, 255, 1.0)";
-        fg-secondary = mkLiteral "rgba(255, 255, 255, 0.7)";
-        border-glass = mkLiteral "rgba(255, 255, 255, 0.3)";
-        border-glow = mkLiteral "rgba(255, 255, 255, 0.2)";
-        accent = mkLiteral "rgba(255, 255, 255, 0.9)";
-        accent-glow = mkLiteral "rgba(255, 255, 255, 0.2)";
+        bg = mkLiteral "#000000";
+        fg = mkLiteral "#ededed";
+        muted = mkLiteral "#a1a1a1";
+        faint = mkLiteral "#6b6b6b";
+        hairline = mkLiteral "rgba(255, 255, 255, 0.10)";
+        hairline-strong = mkLiteral "rgba(255, 255, 255, 0.18)";
+        glass = mkLiteral "rgba(28, 28, 28, 0.42)";
+        glass-strong = mkLiteral "rgba(24, 24, 24, 0.78)";
+        glass-hover = mkLiteral "rgba(36, 36, 36, 0.65)";
+        danger = mkLiteral "#ff6369";
         background-color = mkLiteral "transparent";
-        text-color = mkLiteral "@fg-primary";
+        text-color = mkLiteral "@fg";
       };
+      # Dialog = card: glass-strong, 1px hairline, 16px radius.
       "window" = {
         transparency = "real";
-        background-color = mkLiteral "@bg-glass";
-        border = mkLiteral "2px";
-        border-color = mkLiteral "@border-glass";
-        border-radius = mkLiteral "20px";
+        background-color = mkLiteral "@glass-strong";
+        border = mkLiteral "1px";
+        border-color = mkLiteral "@hairline";
+        border-radius = mkLiteral "16px";
         width = mkLiteral "800px";
         location = mkLiteral "center";
         anchor = mkLiteral "center";
@@ -40,36 +42,43 @@ in {
       };
       "mainbox" = {
         enabled = true;
-        spacing = 0;
-        background-color = mkLiteral "transparent";
+        spacing = mkLiteral "12px";
         children = map mkLiteral [ "inputbar" "listview" ];
-        padding = mkLiteral "15px";
+        padding = mkLiteral "14px";
       };
+      # Search pill with a keyboard hint.
       "inputbar" = {
         enabled = true;
         spacing = mkLiteral "10px";
-        padding = mkLiteral "20px";
-        background-color = mkLiteral "@bg-glass-light";
-        border-radius = mkLiteral "15px";
-        margin = mkLiteral "0 0 15px 0";
+        padding = mkLiteral "10px 16px";
+        background-color = mkLiteral "@glass";
         border = mkLiteral "1px";
-        border-color = mkLiteral "@border-glow";
-        text-color = mkLiteral "@fg-primary";
-        children = map mkLiteral [ "prompt" "entry" ];
+        border-color = mkLiteral "@hairline";
+        border-radius = mkLiteral "999px";
+        children = map mkLiteral [ "prompt" "entry" "textbox-hint" ];
       };
       "prompt" = {
         enabled = true;
-        background-color = mkLiteral "transparent";
-        text-color = mkLiteral "@accent";
-        font = "Sans Bold 12";
+        text-color = mkLiteral "@muted";
+        vertical-align = mkLiteral "0.5";
       };
       "entry" = {
         enabled = true;
-        background-color = mkLiteral "transparent";
-        text-color = mkLiteral "@fg-primary";
+        text-color = mkLiteral "@fg";
         cursor = mkLiteral "text";
-        placeholder = "Search...";
-        placeholder-color = mkLiteral "@fg-secondary";
+        placeholder = "Search apps";
+        placeholder-color = mkLiteral "@faint";
+        vertical-align = mkLiteral "0.5";
+      };
+      "textbox-hint" = {
+        expand = false;
+        content = "esc";
+        text-color = mkLiteral "@faint";
+        padding = mkLiteral "1px 7px";
+        border = mkLiteral "1px";
+        border-color = mkLiteral "@hairline";
+        border-radius = mkLiteral "6px";
+        vertical-align = mkLiteral "0.5";
       };
       "listview" = {
         enabled = true;
@@ -82,37 +91,53 @@ in {
         reverse = false;
         fixed-height = true;
         fixed-columns = true;
-        spacing = mkLiteral "5px";
-        background-color = mkLiteral "transparent";
+        spacing = mkLiteral "4px";
         cursor = "default";
       };
       "element" = {
         enabled = true;
-        spacing = mkLiteral "10px";
-        padding = mkLiteral "12px";
+        spacing = mkLiteral "12px";
+        padding = mkLiteral "8px 12px";
+        border = mkLiteral "1px";
+        border-color = mkLiteral "transparent";
         border-radius = mkLiteral "12px";
         background-color = mkLiteral "transparent";
-        text-color = mkLiteral "@fg-primary";
+        text-color = mkLiteral "@fg";
         cursor = mkLiteral "pointer";
       };
       "element normal.normal" = {
         background-color = mkLiteral "transparent";
-        text-color = mkLiteral "@fg-primary";
-      };
-      "element selected.normal" = {
-        background-color = mkLiteral "@bg-glass-selected";
-        text-color = mkLiteral "@fg-primary";
-        border = mkLiteral "1px";
-        border-color = mkLiteral "@accent";
+        text-color = mkLiteral "@fg";
       };
       "element alternate.normal" = {
         background-color = mkLiteral "transparent";
-        text-color = mkLiteral "@fg-primary";
+        text-color = mkLiteral "@fg";
+      };
+      "element selected.normal" = {
+        background-color = mkLiteral "@glass-hover";
+        border-color = mkLiteral "@hairline-strong";
+        text-color = mkLiteral "@fg";
+      };
+      "element normal.active" = {
+        text-color = mkLiteral "@muted";
+      };
+      "element selected.active" = {
+        background-color = mkLiteral "@glass-hover";
+        border-color = mkLiteral "@hairline-strong";
+        text-color = mkLiteral "@fg";
+      };
+      "element normal.urgent" = {
+        text-color = mkLiteral "@danger";
+      };
+      "element selected.urgent" = {
+        background-color = mkLiteral "@glass-hover";
+        border-color = mkLiteral "@danger";
+        text-color = mkLiteral "@danger";
       };
       "element-icon" = {
         background-color = mkLiteral "transparent";
         text-color = mkLiteral "inherit";
-        size = mkLiteral "32px";
+        size = mkLiteral "28px";
         cursor = mkLiteral "inherit";
       };
       "element-text" = {
@@ -122,13 +147,13 @@ in {
         vertical-align = mkLiteral "0.5";
         horizontal-align = mkLiteral "0.0";
       };
-      "element selected" = {
-        background-color = mkLiteral "@bg-glass-selected";
-        border = mkLiteral "1px";
-        border-color = mkLiteral "@border-glow";
+      "message" = {
+        padding = mkLiteral "8px 12px";
+        border-radius = mkLiteral "12px";
+        background-color = mkLiteral "@glass";
       };
-      "element-text selected" = {
-        text-color = mkLiteral "white";
+      "textbox" = {
+        text-color = mkLiteral "@muted";
       };
     };
   };
