@@ -21,16 +21,6 @@
         config.allowUnfree = true;
       };
     in {
-    nixosConfigurations.nixos-TP-p15v = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [ 
-          ./hosts/nixos-TP-p15v/configuration.nix
-          home-manager.nixosModules.home-manager
-          {
-            home-manager.extraSpecialArgs = { inherit pkgs-unstable; };
-          }
-        ];
-    };
     nixosConfigurations.nixos-fw13 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit pkgs-unstable; };
