@@ -1,0 +1,146 @@
+/* lass on black, for new Teams (Fluent UI v9).
+ * Tokens from ~/projects/color-palett (dark). We override Fluent's design
+ * tokens (CSS custom properties set on every FluentProvider) instead of
+ * Teams' generated class names, which change between releases.
+ */
+
+[class*="fui-FluentProvider"] {
+  /* ── Surfaces: black ground, near-black panels ── */
+  --colorNeutralBackground1: #0f0f0f !important;
+  --colorNeutralBackground1Hover: #1c1c1c !important;
+  --colorNeutralBackground1Pressed: #242424 !important;
+  --colorNeutralBackground1Selected: #1c1c1c !important;
+  --colorNeutralBackground2: #0a0a0a !important;
+  --colorNeutralBackground2Hover: #1c1c1c !important;
+  --colorNeutralBackground2Pressed: #242424 !important;
+  --colorNeutralBackground2Selected: #1c1c1c !important;
+  --colorNeutralBackground3: #000000 !important;
+  --colorNeutralBackground3Hover: #1c1c1c !important;
+  --colorNeutralBackground3Pressed: #242424 !important;
+  --colorNeutralBackground3Selected: #1c1c1c !important;
+  --colorNeutralBackground4: #000000 !important;
+  --colorNeutralBackground5: #000000 !important;
+  --colorNeutralBackground6: #141414 !important;
+  --colorNeutralBackgroundAlpha: rgba(28, 28, 28, 0.42) !important;
+  --colorNeutralBackgroundAlpha2: rgba(24, 24, 24, 0.78) !important;
+  --colorNeutralCardBackground: #0f0f0f !important;
+  --colorNeutralCardBackgroundHover: #1c1c1c !important;
+  --colorNeutralCardBackgroundSelected: #1c1c1c !important;
+  --colorSubtleBackgroundHover: rgba(255, 255, 255, 0.06) !important;
+  --colorSubtleBackgroundPressed: rgba(255, 255, 255, 0.10) !important;
+  --colorSubtleBackgroundSelected: rgba(255, 255, 255, 0.08) !important;
+  --colorBackgroundOverlay: rgba(0, 0, 0, 0.6) !important;
+
+  /* ── Text ladder: fg → muted → faint ── */
+  --colorNeutralForeground1: #ededed !important;
+  --colorNeutralForeground1Hover: #ededed !important;
+  --colorNeutralForeground1Pressed: #ededed !important;
+  --colorNeutralForeground1Selected: #ededed !important;
+  --colorNeutralForeground2: #a1a1a1 !important;
+  --colorNeutralForeground2Hover: #ededed !important;
+  --colorNeutralForeground2Pressed: #ededed !important;
+  --colorNeutralForeground2Selected: #ededed !important;
+  --colorNeutralForeground2BrandHover: #ededed !important;
+  --colorNeutralForeground2BrandPressed: #ededed !important;
+  --colorNeutralForeground2BrandSelected: #ededed !important;
+  --colorNeutralForeground3: #a1a1a1 !important;
+  --colorNeutralForeground3Hover: #ededed !important;
+  --colorNeutralForeground4: #6b6b6b !important;
+  --colorNeutralForegroundDisabled: #6b6b6b !important;
+  --colorNeutralForegroundInverted: #000000 !important;
+  --colorNeutralBackgroundInverted: #ededed !important;
+
+  /* ── Lines: white hairlines ── */
+  --colorNeutralStroke1: rgba(255, 255, 255, 0.18) !important;
+  --colorNeutralStroke1Hover: rgba(255, 255, 255, 0.24) !important;
+  --colorNeutralStroke1Pressed: rgba(255, 255, 255, 0.24) !important;
+  --colorNeutralStroke1Selected: rgba(255, 255, 255, 0.24) !important;
+  --colorNeutralStroke2: rgba(255, 255, 255, 0.10) !important;
+  --colorNeutralStroke3: rgba(255, 255, 255, 0.10) !important;
+  --colorNeutralStrokeSubtle: rgba(255, 255, 255, 0.06) !important;
+  --colorNeutralStrokeAccessible: #a1a1a1 !important;
+  --colorNeutralStrokeAccessibleHover: #ededed !important;
+  --colorStrokeFocus2: #ededed !important;
+
+  /* ── Brand → off-white (primary = off-white pill, black text) ── */
+  --colorBrandBackground: #ededed !important;
+  --colorBrandBackgroundHover: #ffffff !important;
+  --colorBrandBackgroundPressed: #d4d4d4 !important;
+  --colorBrandBackgroundSelected: #ededed !important;
+  --colorBrandBackground2: #1c1c1c !important;
+  --colorBrandBackground2Hover: #242424 !important;
+  --colorBrandBackgroundStatic: #ededed !important;
+  --colorNeutralForegroundOnBrand: #000000 !important;
+  --colorBrandForeground1: #ededed !important;
+  --colorBrandForeground2: #ffffff !important;
+  --colorBrandForeground2Hover: #ffffff !important;
+  --colorBrandForegroundLink: #ededed !important;
+  --colorBrandForegroundLinkHover: #ffffff !important;
+  --colorBrandForegroundLinkPressed: #ffffff !important;
+  --colorBrandStroke1: #ededed !important;
+  --colorBrandStroke2: rgba(255, 255, 255, 0.18) !important;
+  --colorCompoundBrandBackground: #ededed !important;
+  --colorCompoundBrandBackgroundHover: #ffffff !important;
+  --colorCompoundBrandBackgroundPressed: #d4d4d4 !important;
+  --colorCompoundBrandForeground1: #ededed !important;
+  --colorCompoundBrandForeground1Hover: #ffffff !important;
+  --colorCompoundBrandStroke: #ededed !important;
+  --colorCompoundBrandStrokeHover: #ffffff !important;
+
+  /* ── Status: colour only where it means something ── */
+  --colorStatusSuccessBackground3: #3fb950 !important;
+  --colorStatusSuccessForeground1: #3fb950 !important;
+  --colorStatusWarningBackground3: #f0a040 !important;
+  --colorStatusWarningForeground1: #f0a040 !important;
+  --colorStatusDangerBackground3: #ff6369 !important;
+  --colorStatusDangerForeground1: #ff6369 !important;
+  --colorPaletteGreenBackground3: #3fb950 !important;
+  --colorPaletteGreenForeground1: #3fb950 !important;
+  --colorPaletteGreenForeground3: #3fb950 !important;
+  --colorPaletteMarigoldBackground3: #f0a040 !important;
+  --colorPaletteMarigoldForeground1: #f0a040 !important;
+  --colorPaletteYellowForeground1: #f0a040 !important;
+  --colorPaletteRedBackground3: #ff6369 !important;
+  --colorPaletteRedForeground1: #ff6369 !important;
+  --colorPaletteRedForeground3: #ff6369 !important;
+
+  /* ── Shape & depth ── */
+  --borderRadiusMedium: 8px !important;
+  --borderRadiusLarge: 12px !important;
+  --borderRadiusXLarge: 16px !important;
+  --shadow4: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+  --shadow8: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 24px -12px rgba(0, 0, 0, 0.9) !important;
+  --shadow16: 0 1px 2px rgba(0, 0, 0, 0.5), 0 16px 40px -20px rgba(0, 0, 0, 0.9) !important;
+  --shadow28: 0 1px 2px rgba(0, 0, 0, 0.5), 0 16px 40px -20px rgba(0, 0, 0, 0.9) !important;
+  --shadow64: 0 1px 2px rgba(0, 0, 0, 0.5), 0 24px 56px -24px rgba(0, 0, 0, 0.95) !important;
+
+  /* ── Type: Geist if installed, else Teams' default; mono for code ── */
+  --fontFamilyBase: "Geist", "Segoe UI", system-ui, sans-serif !important;
+  --fontFamilyMonospace: "GeistMono Nerd Font Mono", "Geist Mono", ui-monospace, monospace !important;
+  --fontFamilyNumeric: "Geist", "Segoe UI", system-ui, sans-serif !important;
+}
+
+/* Pills: buttons, search and inputs (Fluent's stable static classes) */
+.fui-Button,
+.fui-SearchBox,
+.fui-Input,
+.fui-ToggleButton {
+  border-radius: 9999px !important;
+}
+
+/* Scrollbars: faint hairline thumbs */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.10);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.18);
+  background-clip: padding-box;
+}

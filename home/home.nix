@@ -156,15 +156,10 @@
         "text/html" = [ "brave-browser.desktop" ];
         "x-scheme-handler/mailto" = [ "brave-browser.desktop" ];
         "x-scheme-handler/claude-cli" = [ "claude-code-url-handler.desktop" ];
-        "x-scheme-handler/web+msteams" = [ "teams-for-linux.desktop" ];
       };
     };
     services.awww = {
       enable = true;
-    };
-    # teams-for-linux flipped followSystemTheme to default true (upstream #2566).
-    xdg.configFile."teams-for-linux/config.json".text = builtins.toJSON {
-      appearance.followSystemTheme = false;
     };
   };
 }
