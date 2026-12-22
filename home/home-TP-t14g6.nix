@@ -148,6 +148,7 @@ in
     wayland.windowManager.hyprland.settings = {
       monitor = [
         { output = "eDP-1"; mode = "1920x1200@60"; position = "0x0"; scale = 1; }
+        { output = "desc:Dell Inc. DELL U4025QW"; mode = "5120x2160@120"; position = "auto"; scale = 1; }
         { output = ""; mode = "preferred"; position = "auto"; scale = 1; }
       ];
       on = [
