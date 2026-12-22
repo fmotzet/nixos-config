@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 {
   services.swaync = {
     enable = true;
@@ -43,97 +43,97 @@
       };
     };
     style = ''
+      @import url("${config.services.swaync.package}/etc/xdg/swaync/style.css");
+
+      :root {
+        --cc-bg: rgba(24, 24, 24, 0.60);                /* glass-strong, like rofi */
+        --noti-border-color: rgba(255, 255, 255, 0.10); /* hairline */
+        --noti-bg: 28, 28, 28;                          /* glass */
+        --noti-bg-alpha: 0.55;
+        --noti-bg-darker: rgb(20, 20, 20);
+        --noti-bg-hover: rgba(36, 36, 36, 0.65);        /* glass-hover */
+        --noti-bg-focus: rgba(255, 255, 255, 0.06);
+        --noti-close-bg: rgba(255, 255, 255, 0.08);
+        --noti-close-bg-hover: rgba(255, 255, 255, 0.18);
+        --text-color: #ededed;
+        --text-color-disabled: #6b6b6b;
+        --bg-selected: #ededed;
+        --border-radius: 16px;                          /* card */
+        --notification-shadow: 0 1px 2px rgba(0, 0, 0, 0.5),
+          0 16px 40px -20px rgba(0, 0, 0, 0.9);
+        --font-size-body: 14px;
+        --font-size-summary: 15px;
+      }
+
       * {
-        font-family: "Monofur Nerd Font", "Regular";
-        font-size: 14px;
+        font-family: "GeistMono Nerd Font Propo", "GeistMono Nerd Font", monospace;
       }
 
+      /* Panel: hairline edge with a soft specular top */
       .control-center {
-        background: rgba(255, 255, 255, 0.12);
-        border-radius: 12px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
       }
 
-      .notification-row {
-        outline: none;
+      .notification-row .notification-background .notification:hover {
+        border-color: rgba(255, 255, 255, 0.18);
       }
 
-      .notification {
-        background: rgba(255, 255, 255, 0.12);
-        border-radius: 12px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        margin: 6px;
-        padding: 0;
+      /* Text ladder: summary fg, body muted, time faint */
+      .notification-content .text-box .summary {
+        font-weight: 600;
+        color: #ededed;
+      }
+      .notification-content .text-box .body {
+        color: #a1a1a1;
+      }
+      .notification-content .text-box .time {
+        color: #6b6b6b;
       }
 
-      .notification-content {
-        padding: 10px;
-        color: #ffffff;
+      /* Colour means something: critical gets the danger edge */
+      .notification-row .notification-background .notification.critical {
+        border-color: #ff6369;
       }
 
-      .notification-default-action,
-      .notification-action {
-        border-radius: 8px;
-        margin: 4px;
-        padding: 6px;
-        background: rgba(255, 255, 255, 0.08);
-        color: #ffffff;
+      .notification-content progressbar progress {
+        background: #ededed;
       }
 
-      .notification-default-action:hover,
-      .notification-action:hover {
-        background: rgba(255, 255, 255, 0.18);
+      /* Pills */
+      .widget-title > button,
+      .notification-row .notification-background .notification .notification-action > button {
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        background: rgba(28, 28, 28, 0.42);
+        color: #ededed;
+      }
+      .widget-title > button:hover,
+      .notification-row .notification-background .notification .notification-action > button:hover {
+        background: rgba(36, 36, 36, 0.65);
+        border-color: rgba(255, 255, 255, 0.18);
       }
 
-      .close-button {
-        background: rgba(255, 255, 255, 0.1);
-        border-radius: 8px;
-        color: #ffffff;
-        margin: 4px;
-        padding: 2px 6px;
+      .widget-title > label {
+        font-weight: 600;
       }
 
-      .close-button:hover {
-        background: rgba(255, 80, 80, 0.6);
+      /* DnD toggle: off = hairline track, on = off-white pill */
+      .widget-dnd switch {
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.10);
       }
-
-      .widget-title {
-        color: #ffffff;
-        margin: 8px;
-        font-size: 16px;
+      .widget-dnd switch slider {
+        border-radius: 9999px;
+        background: #a1a1a1;
       }
-
-      .widget-title button {
-        background: rgba(255, 255, 255, 0.12);
-        border-radius: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        color: #ffffff;
-        padding: 4px 12px;
+      .widget-dnd switch:checked {
+        background: #ededed;
+        border-color: #ededed;
       }
-
-      .widget-title button:hover {
-        background: rgba(255, 255, 255, 0.18);
-      }
-
-      .widget-dnd {
-        color: #ffffff;
-        margin: 8px;
-      }
-
-      .widget-dnd > switch {
-        background: rgba(255, 255, 255, 0.12);
-        border-radius: 12px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-      }
-
-      .widget-dnd > switch:checked {
-        background: rgba(255, 100, 100, 0.4);
-      }
-
-      .widget-dnd > switch slider {
-        background: rgba(255, 255, 255, 0.8);
-        border-radius: 10px;
+      .widget-dnd switch:checked slider {
+        background: #000000;
       }
     '';
   };
