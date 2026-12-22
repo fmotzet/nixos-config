@@ -288,416 +288,189 @@ in
       };
     };
     style = ''
+      @define-color bg       #000000;
+      @define-color fg       #ededed;
+      @define-color muted    #a1a1a1;
+      @define-color faint    #6b6b6b;
+      @define-color success  #3fb950;
+      @define-color warn     #f0a040;
+      @define-color danger   #ff6369;
+
       * {
           border: none;
-          border-radius: 12px;
-          font-family: "Monofur Nerd Font", "Regular";
-          font-size: 15px;
+          border-radius: 0;
+          font-family: "GeistMono Nerd Font Propo", "GeistMono Nerd Font", monospace;
+          font-size: 13px;
+          font-weight: 500;
           min-height: 0;
+          box-shadow: none;
+          text-shadow: none;
       }
 
       window#waybar {
-          background: rgba(219, 219, 220, 0.0);
-          color: #ffffff;
-          border-bottom: 1px solid rgba(255, 255, 255, 0);
+          background: transparent;
+          color: @fg;
       }
 
-      tooltip {
-          background: rgba(20, 20, 35, 0.95);
-          border-radius: 12px;
-          border-width: 1px;
-          border-style: solid;
-          border-color: rgba(255, 255, 255, 0.2);
-          color: #ffffff;
+      /* ── Floating glass pills ─────────────────────── */
+      .modules-left,
+      .modules-center,
+      .modules-right {
+          background: rgba(28, 28, 28, 0.42);
+          border: 1px solid rgba(255, 255, 255, 0.10);
+          border-radius: 9999px;
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 1px 2px rgba(0, 0, 0, 0.5);
+          margin: 6px 6px 0 6px;
+          padding: 0 6px;
       }
 
-      #backlight {
-          background: rgba(255, 255, 255, 0.12);
-          border-radius: 12px;
-          padding: 4px 12px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-top: 3px;
-          margin-bottom: 3px;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          transition: all 0.3s ease;
+      /* ── Modules: plain text inside the pill ──────── */
+      #image, #user, #temperature, #memory, #cpu, #network, #disk,
+      #clock, #window, #tray, #battery, #bluetooth, #keyboard-state, #cava,
+      #backlight, #pulseaudio, #custom-notification {
+          background: transparent;
+          color: @fg;
+          border: 1px solid transparent;
+          border-radius: 9999px;
+          padding: 3px 10px;
+          margin: 4px 1px;
+          transition: all 0.2s ease;
       }
-      #backlight:hover {
-          background: rgba(255, 255, 255, 0.18);
-          border-color: rgba(255, 255, 255, 0.3);
+
+      #image:hover, #user:hover, #temperature:hover, #memory:hover, #cpu:hover,
+      #network:hover, #disk:hover, #clock:hover, #window:hover, #battery:hover,
+      #bluetooth:hover, #keyboard-state:hover, #cava:hover, #backlight:hover,
+      #pulseaudio:hover, #custom-notification:hover {
+          background: rgba(36, 36, 36, 0.65);
+          border-color: rgba(255, 255, 255, 0.18);
       }
-      #backlight-slider  {
-          background: rgba(255, 255, 255, 0.12);
-          border-radius: 12px;
-          padding: 4px 12px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-top: 3px;
-          margin-bottom: 3px;
-          border: 1px solid rgba(255, 255, 255, 0.2);
+
+      /* Secondary metadata drops to muted, never smaller. */
+      #user, #cpu, #network, #disk {
+          color: @muted;
       }
-      #backlight-slider slider {
-          min-height: 0px;
-          min-width: 0px;
-          opacity: 0;
-          background-image: none;
-          border: none;
-          box-shadow: none;
+
+      #custom-notification:active {
+          background: rgba(255, 255, 255, 0.06);
       }
-      #backlight-slider trough {
-          min-height: 6px;
-          min-width: 60px;
-          border-radius: 10px;
-          background: rgba(0, 0, 0, 0.3);
-          border: 1px solid rgba(255, 255, 255, 0.1);
-      }
-      #backlight-slider highlight {
-          min-width: 6px;
-          border-radius: 10px;
-          background: rgba(255, 255, 255, 0.8);
-          border: none;
-      }
-      #battery {
-          background: rgba(255, 255, 255, 0.12);
-          border-radius: 12px;
-          padding: 4px 12px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-top: 3px;
-          margin-bottom: 3px;
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          transition: all 0.3s ease;
-      }
-      #battery:hover {
-          background: rgba(255, 255, 255, 0.18);
-          border-color: rgba(255, 255, 255, 0.3);
-      }
-      #bluetooth {
-          background: rgba(255, 255, 255, 0.12);
-          border-radius: 12px;
-          padding: 4px 12px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-top: 3px;
-          margin-bottom: 3px;
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          transition: all 0.3s ease;
-      }
-      #bluetooth:hover {
-          background: rgba(255, 255, 255, 0.18);
-          border-color: rgba(255, 255, 255, 0.3);
-      }
-      #cpu {
-          background: rgba(255, 255, 255, 0.12);
-          border-radius: 12px;
-          padding: 4px 12px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-top: 3px;
-          margin-bottom: 3px;
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          transition: all 0.3s ease;
-      }
-      #cpu:hover {
-          background: rgba(255, 255, 255, 0.18);
-          border-color: rgba(255, 255, 255, 0.3);
-      }
-      #cava {
-          background: rgba(255, 255, 255, 0.12);
-          border-radius: 12px;
-          padding: 4px 12px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-top: 3px;
-          margin-bottom: 3px;
-          color: rgb(255, 255, 255);
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          transition: all 0.3s ease;
-      }
-      #cava:hover {
-          background: rgba(255, 255, 255, 0.18);
-          border-color: rgba(255, 255, 255, 0.3);
-      }
-      #clock {
-          background: rgba(255, 255, 255, 0.12);
-          border-radius: 12px;
-          padding: 4px 12px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-top: 3px;
-          margin-bottom: 3px;
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          transition: all 0.3s ease;
-      }
-      #clock:hover {
-          background: rgba(255, 255, 255, 0.18);
-          border-color: rgba(255, 255, 255, 0.3);
-      }
-      #disk {
-          background: rgba(255, 255, 255, 0.12);
-          border-radius: 12px;
-          padding: 4px 12px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-top: 3px;
-          margin-bottom: 3px;
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          transition: all 0.3s ease;
-      }
-      #disk:hover {
-          background: rgba(255, 255, 255, 0.18);
-          border-color: rgba(255, 255, 255, 0.3);
-      }
+
+      /* ── Workspaces: active is the off-white primary pill ── */
       #workspaces {
-          background: rgba(255, 255, 255, 0.12);
-          border-radius: 12px;
-          padding: 4px 8px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-top: 3px;
-          margin-bottom: 3px;
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.2);
+          margin: 4px 2px;
+          padding: 0;
       }
       #workspaces button {
-          background: rgba(255, 255, 255, 0.05);
-          border-radius: 10px;
-          margin: 2px 4px;
-          padding: 2px 8px;
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          transition: all 0.3s ease;
+          background: transparent;
+          border: 1px solid transparent;
+          border-radius: 9999px;
+          margin: 0 2px;
+          padding: 1px 9px;
+          min-width: 0;
+          transition: all 0.2s ease;
       }
       #workspaces button label {
-          color: rgba(255, 255, 255, 0.7);
-      }
-      #workspaces button.active {
-          background: rgba(255, 255, 255, 0.25);
-          border-color: rgba(255, 255, 255, 0.4);
-      }
-      #workspaces button.active label {
-          color: #ffffff;
+          color: @muted;
       }
       #workspaces button:hover {
-          background: rgba(255, 255, 255, 0.15);
-          border-color: rgba(255, 255, 255, 0.25);
-          box-shadow: inherit;
-          text-shadow: inherit;
+          background: rgba(36, 36, 36, 0.65);
+          border-color: rgba(255, 255, 255, 0.18);
       }
-      #window {
-          background: rgba(255, 255, 255, 0.12);
-          border-radius: 12px;
-          padding: 4px 12px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-top: 3px;
-          margin-bottom: 3px;
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          transition: all 0.3s ease;
+      #workspaces button:hover label {
+          color: @fg;
       }
-      #window:hover {
-          background: rgba(255, 255, 255, 0.18);
-          border-color: rgba(255, 255, 255, 0.3);
+      #workspaces button.active {
+          background: @fg;
+          border-color: @fg;
       }
-      #image {
-          background: rgba(255, 255, 255, 0.12);
-          border-radius: 12px;
-          padding: 4px 12px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-top: 3px;
-          margin-bottom: 3px;
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          transition: all 0.3s ease;
+      #workspaces button.active label {
+          color: @bg;
+          font-weight: 600;
       }
-      #image:hover {
-          background: rgba(255, 255, 255, 0.18);
-          border-color: rgba(255, 255, 255, 0.3);
+      #workspaces button.special label,
+      #workspaces button.empty label {
+          color: @faint;
       }
-      #keyboard-state {
-          background: rgba(255, 255, 255, 0.12);
-          border-radius: 12px;
-          padding: 4px 12px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-top: 3px;
-          margin-bottom: 3px;
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          transition: all 0.3s ease;
+      #workspaces button.urgent {
+          border-color: @danger;
       }
-      #keyboard-state:hover {
-          background: rgba(255, 255, 255, 0.18);
-          border-color: rgba(255, 255, 255, 0.3);
+      #workspaces button.urgent label {
+          color: @danger;
       }
-      #memory {
-          background: rgba(255, 255, 255, 0.12);
-          border-radius: 12px;
-          padding: 4px 12px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-top: 3px;
-          margin-bottom: 3px;
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          transition: all 0.3s ease;
+
+      /* ── Status: colour only where it means something ── */
+      #battery.charging,
+      #battery.plugged {
+          color: @success;
       }
-      #memory:hover {
-          background: rgba(255, 255, 255, 0.18);
-          border-color: rgba(255, 255, 255, 0.3);
+      #battery.warning:not(.charging) {
+          color: @warn;
       }
-      #network {
-          background: rgba(255, 255, 255, 0.12);
-          border-radius: 12px;
-          padding: 4px 12px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-top: 3px;
-          margin-bottom: 3px;
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          transition: all 0.3s ease;
+      #battery.critical:not(.charging) {
+          color: @danger;
       }
-      #network:hover {
-          background: rgba(255, 255, 255, 0.18);
-          border-color: rgba(255, 255, 255, 0.3);
+      #pulseaudio.muted,
+      #pulseaudio.microphone.source-muted {
+          color: @faint;
       }
+      #temperature.critical {
+          color: @danger;
+      }
+
+      /* ── Sliders: thin hairline track, off-white fill ── */
+      #backlight-slider,
       #pulseaudio-slider {
-          background: rgba(255, 255, 255, 0.12);
-          border-radius: 12px;
-          padding: 4px 12px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-top: 3px;
-          margin-bottom: 3px;
-          border: 1px solid rgba(255, 255, 255, 0.2);
+          background: transparent;
+          padding: 0 8px 0 2px;
+          margin: 4px 0;
       }
+      #backlight-slider slider,
       #pulseaudio-slider slider {
-          min-height: 0px;
-          min-width: 0px;
+          min-height: 0;
+          min-width: 0;
           opacity: 0;
-          background-image: none;
+          background: none;
           border: none;
           box-shadow: none;
       }
+      #backlight-slider trough,
       #pulseaudio-slider trough {
-          min-height: 6px;
-          min-width: 60px;
-          border-radius: 10px;
-          background: rgba(0, 0, 0, 0.3);
-          border: 1px solid rgba(255, 255, 255, 0.1);
+          min-height: 4px;
+          min-width: 72px;
+          border-radius: 9999px;
+          background: rgba(255, 255, 255, 0.06);
+          border: 1px solid rgba(255, 255, 255, 0.10);
       }
+      #backlight-slider highlight,
       #pulseaudio-slider highlight {
-          min-width: 6px;
-          border-radius: 10px;
-          background: rgba(255, 255, 255, 0.8);
+          min-width: 4px;
+          border-radius: 9999px;
+          background: @fg;
           border: none;
       }
-      #pulseaudio {
-          background: rgba(255, 255, 255, 0.12);
+
+      /* ── Tray ─────────────────────────────────────── */
+      #tray > .needs-attention {
+          border-bottom: 1px solid @warn;
+      }
+
+      /* ── Tooltips & menus: glass-strong panel ─────── */
+      tooltip,
+      menu {
+          background: rgba(24, 24, 24, 0.78);
+          border: 1px solid rgba(255, 255, 255, 0.10);
           border-radius: 12px;
-          padding: 4px 12px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-top: 3px;
-          margin-bottom: 3px;
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          transition: all 0.3s ease;
+          color: @fg;
       }
-      #pulseaudio:hover {
-          background: rgba(255, 255, 255, 0.18);
-          border-color: rgba(255, 255, 255, 0.3);
+      tooltip label,
+      menu label {
+          color: @fg;
       }
-      #pulseaudio.microphone {
-          background: rgba(255, 255, 255, 0.12);
-          border-radius: 12px;
-          padding: 4px 12px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-top: 3px;
-          margin-bottom: 3px;
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          transition: all 0.3s ease;
+      menuitem {
+          border-radius: 6px;
+          padding: 4px 8px;
       }
-      #pulseaudio.microphone:hover {
-          background: rgba(255, 255, 255, 0.18);
-          border-color: rgba(255, 255, 255, 0.3);
-      }
-      #temperature {
-          background: rgba(255, 255, 255, 0.12);
-          border-radius: 12px;
-          padding: 4px 12px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-top: 3px;
-          margin-bottom: 3px;
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          transition: all 0.3s ease;
-      }
-      #temperature:hover {
-          background: rgba(255, 255, 255, 0.18);
-          border-color: rgba(255, 255, 255, 0.3);
-      }
-      #tray {
-          background: rgba(255, 255, 255, 0.12);
-          border-radius: 12px;
-          padding: 4px 12px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-top: 3px;
-          margin-bottom: 3px;
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          transition: all 0.3s ease;
-      }
-      #tray:hover {
-          background: rgba(255, 255, 255, 0.18);
-          border-color: rgba(255, 255, 255, 0.3);
-      }
-      #custom-notification {
-          background: rgba(255, 255, 255, 0.12);
-          border-radius: 12px;
-          padding: 4px 12px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-top: 3px;
-          margin-bottom: 3px;
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          transition: all 0.3s ease;
-      }
-      #custom-notification:hover {
-          background: rgba(255, 255, 255, 0.18);
-          border-color: rgba(255, 255, 255, 0.3);
-      }
-      #custom-notification:active {
-          background: rgba(255, 255, 255, 0.12);
-          border-color: rgba(255, 255, 255, 0.2);
-      }
-      #user {
-          background: rgba(255, 255, 255, 0.12);
-          border-radius: 12px;
-          padding: 4px 12px;
-          margin-left: 3px;
-          margin-right: 3px;
-          margin-top: 3px;
-          margin-bottom: 3px;
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          transition: all 0.3s ease;
-      }
-      #user:hover {
-          background: rgba(255, 255, 255, 0.18);
-          border-color: rgba(255, 255, 255, 0.3);
+      menuitem:hover {
+          background: rgba(255, 255, 255, 0.10);
       }
     '';
   };
