@@ -21,6 +21,11 @@ in
         { _args = [ "XCURSOR_THEME" "rose-pine-hyprcursor" ]; }
         { _args = [ "HYPRCURSOR_THEME" "rose-pine-hyprcursor" ]; }
         { _args = [ "HYPRCURSOR_SIZE" "36" ]; }
+        # GTK >= 4.24 binds ext-background-effect on every surface. Hyprland then
+        # ignores blur rules for it and only blurs the region the app requests
+        # (none), so GTK4 layers/windows (swaync, hyprshell) never blur. Hide the
+        # protocol from GTK so our layer rules apply again.
+        { _args = [ "GDK_WAYLAND_DISABLE" "ext_background_effect_manager_v1" ]; }
       ];
 
       config = {
@@ -205,7 +210,6 @@ in
                 hl.exec_cmd("nm-applet --indicator")
                 hl.exec_cmd("blueman-applet")
                 hl.exec_cmd("waybar")
-                hl.exec_cmd("swaync")
                 hl.exec_cmd("xrdb -load ~/.Xresources")
                 hl.exec_cmd("awww-daemon")
                 hl.exec_cmd("sleep 1 && hyprctl reload")

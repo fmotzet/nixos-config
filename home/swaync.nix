@@ -137,4 +137,7 @@
       }
     '';
   };
+
+  # see GDK_WAYLAND_DISABLE note in hyprland.nix: lets the blur layer rules apply
+  systemd.user.services.swaync.Service.Environment = [ "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1" ];
 }

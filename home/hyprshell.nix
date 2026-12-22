@@ -95,6 +95,9 @@ in
     '';
   };
 # short sleep for hyprshell 
+  # see GDK_WAYLAND_DISABLE note in hyprland.nix: lets the blur layer rules apply
+  systemd.user.services.hyprshell.Service.Environment = [ "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1" ];
+
   systemd.user.services.hyprshell.Service.ExecStartPost =
     "-${pkgs.bash}/bin/sh -c 'sleep 3 && ${hyprctl} reload'";
 
