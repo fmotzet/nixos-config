@@ -1,4 +1,7 @@
-{ ... }:
+{ lib, pkgs, osConfig, ... }:
+let
+  hyprctl = lib.getExe' osConfig.programs.hyprland.package "hyprctl";
+in
 {
   services.hyprshell = {
     enable = true;
@@ -62,6 +65,9 @@
       }
     '';
   };
+# short sleep for hyprshell 
+  systemd.user.services.hyprshell.Service.ExecStartPost =
+    "-${pkgs.bash}/bin/sh -c 'sleep 3 && ${hyprctl} reload'";
 
   wayland.windowManager.hyprland.settings.layer_rule = map
     (namespace: { match = { inherit namespace; }; blur = true; ignore_alpha = 0; })
