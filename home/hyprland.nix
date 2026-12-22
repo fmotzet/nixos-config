@@ -50,15 +50,15 @@ in
           allow_tearing = false;
         };
 
-        # "glass": card radius 16, blur(24px) saturate(1.8),
+        # "glass": card radius 16, blur(24px) saturate(1.8), toned down so the wallpaper still reads through,
         # depth from blur with one soft drop shadow.
         decoration = {
           rounding = 16;
           blur = {
             enabled = true;
-            size = 8;
-            passes = 3;
-            vibrancy = 0.3;
+            size = 5;
+            passes = 2;
+            vibrancy = 0.2;
             noise = 0.01;
             new_optimizations = true;
           };

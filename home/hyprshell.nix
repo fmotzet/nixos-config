@@ -44,8 +44,8 @@ in
         --border-color-active: rgba(255, 255, 255, 0.55); /* focus, readable at a glance */
         --bg-color: rgba(28, 28, 28, 0.42);               /* glass */
         --bg-color-hover: rgba(36, 36, 36, 0.65);         /* glass-hover */
-        --bg-window-color: rgba(24, 24, 24, 0.78);        /* glass-strong */
-        --popover-bg-color: rgba(24, 24, 24, 0.78);
+        --bg-window-color: rgba(24, 24, 24, 0.60);        /* glass-strong, lighter */
+        --popover-bg-color: rgba(24, 24, 24, 0.60);
         --text-color: #ededed;
         --border-radius: 12px;
         --border-size: 1px;

@@ -22,7 +22,7 @@ in {
         hairline = mkLiteral "rgba(255, 255, 255, 0.10)";
         hairline-strong = mkLiteral "rgba(255, 255, 255, 0.18)";
         glass = mkLiteral "rgba(28, 28, 28, 0.42)";
-        glass-strong = mkLiteral "rgba(24, 24, 24, 0.78)";
+        glass-strong = mkLiteral "rgba(24, 24, 24, 0.60)";
         glass-hover = mkLiteral "rgba(36, 36, 36, 0.65)";
         danger = mkLiteral "#ff6369";
         background-color = mkLiteral "transparent";
