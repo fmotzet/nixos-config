@@ -37,15 +37,11 @@ in
           gaps_in = 3;
           gaps_out = 6;
           border_size = 1;
+          # 1px white hairline, no gradients.
+          # Focused = a step brighter than hairline-strong so tiling stays readable.
           col = {
-            active_border = {
-              colors = [ "rgba(ffffffaa)" "rgba(ffffff66)" ];
-              angle = 45;
-            };
-            inactive_border = {
-              colors = [ "rgba(ffffff33)" "rgba(ffffff22)" ];
-              angle = 45;
-            };
+            active_border = "rgba(ffffff59)";   # white 35%
+            inactive_border = "rgba(ffffff1a)"; # hairline: white 10%
           };
           layout = "dwindle";
           resize_on_border = true;
@@ -54,13 +50,25 @@ in
           allow_tearing = false;
         };
 
+        # "glass": card radius 16, blur(24px) saturate(1.8),
+        # depth from blur with one soft drop shadow.
         decoration = {
-          rounding = 12;
+          rounding = 16;
           blur = {
             enabled = true;
-            size = 1;
-            passes = 2;
+            size = 8;
+            passes = 3;
+            vibrancy = 0.3;
+            noise = 0.01;
             new_optimizations = true;
+          };
+          shadow = {
+            enabled = true;
+            range = 24;
+            render_power = 3;
+            offset = [ 0 8 ];
+            color = "rgba(00000099)";
+            color_inactive = "rgba(00000059)";
           };
         };
 
@@ -80,6 +88,7 @@ in
 
         misc = {
           force_default_wallpaper = -1;
+          background_color = "rgb(000000)";
         };
       };
 
@@ -103,7 +112,6 @@ in
         { leaf = "windows"; enabled = true; speed = 5; bezier = "smooth"; style = "slide"; }
         { leaf = "windowsOut"; enabled = true; speed = 5; bezier = "smooth"; style = "slide"; }
         { leaf = "border"; enabled = true; speed = 10; bezier = "smooth"; }
-        { leaf = "borderangle"; enabled = true; speed = 100; bezier = "smooth"; style = "loop"; }
         { leaf = "fade"; enabled = true; speed = 5; bezier = "smooth"; }
         { leaf = "workspaces"; enabled = true; speed = 5; bezier = "smooth"; style = "slidefadevert"; }
       ];
