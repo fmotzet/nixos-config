@@ -9,6 +9,7 @@ let
         "ubuntu-latest:docker://ghcr.io/catthehacker/ubuntu:act-22.04"
         "ubuntu-22.04:docker://ghcr.io/catthehacker/ubuntu:act-22.04"
         "node:docker://node:20-bookworm"
+        "nix:host"
       ];
     };
     # Actions/checkout resolves git.motzfix.com. pin to the LAN IP so the clone does not hairpin out via the VPS.
@@ -110,6 +111,16 @@ in
     wants = [ "network-online.target" ];
     requires = [ "docker.service" "mnt-git\\x2ddata.mount" ];
     wantedBy = [ "multi-user.target" ];
+    # Tools for "nix:host" jobs in the deploy-vms.yml
+    path = [
+      pkgs.bash
+      pkgs.coreutils
+      pkgs.git
+      pkgs.openssh
+      config.nix.package
+      config.system.build.nixos-rebuild
+    ];
+    environment.HOME = "/var/lib/forgejo-runner";
     serviceConfig = {
       Type = "simple";
       ExecStart = "${pkgs.forgejo-runner}/bin/forgejo-runner daemon --config ${runnerConfig}";

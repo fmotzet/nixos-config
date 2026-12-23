@@ -1,0 +1,58 @@
+# Build the NixOS VMs on every push that touches them; deploy only from main.
+# New VM: add it to the matrix and its host key to .forgejo/known_hosts.
+name: deploy-vms
+
+on:
+  push:
+    paths:
+      - "hosts/vms/**"
+      - "system/**"
+      - "flake.nix"
+      - "flake.lock"
+      - ".forgejo/**"
+  workflow_dispatch:
+
+jobs:
+  vm:
+    runs-on: nix
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [dawarich01, idm01, immich01, mnextcloud01]
+    env:
+      HOST: ${{ matrix.host }}
+      TARGET: deploy@${{ matrix.host }}.fritz.box
+    steps:
+      # Clone from localhost
+      - name: checkout
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraHeader="Authorization: basic $auth" \
+            clone --quiet "http://localhost:3000/${{ github.repository }}.git" src
+          git -C src checkout --quiet --detach "${{ github.sha }}"
+
+      - name: build
+        working-directory: src
+        run: nix build ".#nixosConfigurations.$HOST.config.system.build.toplevel" --no-link --print-out-paths
+
+      - name: deploy
+        if: github.ref == 'refs/heads/main'
+        working-directory: src
+        env:
+          DEPLOY_KEY: ${{ secrets.VM_DEPLOY_KEY }}
+        run: |
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          (umask 077; printf '%s\n' "$DEPLOY_KEY" > "$tmp/key")
+          export NIX_SSHOPTS="-i $tmp/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$PWD/.forgejo/known_hosts"
+
+          new=$(nix build ".#nixosConfigurations.$HOST.config.system.build.toplevel" --no-link --print-out-paths)
+          cur=$(ssh $NIX_SSHOPTS "$TARGET" readlink -f /run/current-system)
+          if [ "$new" = "$cur" ]; then
+            echo "$HOST already runs $new, nothing to do"
+            exit 0
+          fi
+          echo "$HOST: $cur -> $new"
+          nixos-rebuild switch --flake ".#$HOST" --target-host "$TARGET" --sudo
