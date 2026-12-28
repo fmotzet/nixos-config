@@ -90,6 +90,13 @@
       ];
     };
 
+    nixosConfigurations.cal01 = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      modules = [
+        ./hosts/vms/cal01/configuration.nix
+      ];
+    };
+
     # HTPC
     nixosConfigurations.mhtpc01 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
