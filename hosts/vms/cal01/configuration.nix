@@ -40,7 +40,53 @@
       };
       storage.filesystem_folder = "/var/lib/radicale/collections";
     };
+    rights = {
+      "10-outlook-sync" = { user = "outlook-sync"; collection = "felix/outlook"; permissions = "rw"; };
+      "20-outlook-readonly" = { user = "felix"; collection = "felix/outlook"; permissions = "r"; };
+      "30-root" = { user = ".+"; collection = ""; permissions = "R"; };
+      "40-principal" = { user = ".+"; collection = "{user}"; permissions = "RW"; };
+      "50-calendars" = { user = ".+"; collection = "{user}/[^/]+"; permissions = "rw"; };
+    };
   };
+
+  # ---  one-way every 15 min ---
+  services.vdirsyncer = {
+    enable = true;
+    jobs.outlook = {
+      forceDiscover = true;
+      timerConfig.OnCalendar = "*:0/15";
+      config = {
+        pairs.outlook = {
+          a = "outlook_ics";
+          b = "outlook_radicale";
+          collections = null;
+          conflict_resolution = "a wins";
+          partial_sync = "revert";
+        };
+        storages.outlook_ics = {
+          type = "http";
+          "url.fetch" = [ "command" "${pkgs.coreutils}/bin/cat" "/run/credentials/vdirsyncer@outlook.service/outlook-url" ];
+        };
+        storages.outlook_radicale = {
+          type = "caldav";
+          url = "http://127.0.0.1:5232/felix/outlook/";
+          username = "outlook-sync";
+          "password.fetch" = [ "command" "${pkgs.coreutils}/bin/cat" "/run/credentials/vdirsyncer@outlook.service/sync-password" ];
+        };
+      };
+    };
+  };
+
+  systemd.services."vdirsyncer@outlook" = {
+    after = [ "radicale.service" ];
+    unitConfig.ConditionPathExists = "/var/lib/outlook-sync/outlook-url";
+    serviceConfig.LoadCredential = [
+      "outlook-url:/var/lib/outlook-sync/outlook-url"
+      "sync-password:/var/lib/outlook-sync/sync-password"
+    ];
+  };
+
+  systemd.tmpfiles.rules = [ "d /var/lib/outlook-sync 0700 root root -" ];
 
   # --- WireGuard ---
   networking.wg-quick.interfaces.wg0.configFile = "/etc/wireguard/wg0.conf";
