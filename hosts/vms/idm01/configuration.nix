@@ -72,6 +72,7 @@ in
         "motzfix.dawarich"
         "motzfix.git"
         "motzfix.job"
+        "motzfix.immich"
       ] (_: { overwriteMembers = false; });
 
       # One OIDC client per app. The redirect URL must match APP_URL/api/auth/callback exactly.
@@ -125,6 +126,21 @@ in
             preferShortUsername = true;
             allowInsecureClientDisablePkce = true;
             scopeMaps."motzfix.git" = [ "openid" "profile" "email" "groups" ];
+          };
+
+          # Immich links existing users by email. Set "Signing algorithm" to ES256 in Immich's OAuth settings
+          # and use the mobile redirect override (the app's app.immich:/// scheme can't be registered here).
+          immich = {
+            displayName = "Immich";
+            imageFile = ./logos/immich.svg;
+            originUrl = [
+              "https://immich.motzfix.com/auth/login"
+              "https://immich.motzfix.com/user-settings"
+              "https://immich.motzfix.com/api/oauth/mobile-redirect"
+            ];
+            originLanding = "https://immich.motzfix.com";
+            preferShortUsername = true;
+            scopeMaps."motzfix.immich" = [ "openid" "profile" "email" ];
           };
 
           # Local development of any of the apps: public client localhost redirects.
