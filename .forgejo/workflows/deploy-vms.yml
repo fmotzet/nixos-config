@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        host: [dawarich01, idm01, immich01, mnextcloud01]
+        host: [cal01, dawarich01, idm01, immich01, mnextcloud01]
     env:
       HOST: ${{ matrix.host }}
       TARGET: deploy@${{ matrix.host }}.fritz.box
